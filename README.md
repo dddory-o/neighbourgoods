@@ -56,7 +56,7 @@ Stage: **analysis, design and prototyping** (pre-defense 1).
 | HTML prototype | Done, user evaluation pending |
 | Verification and evaluation plan | Done (plan only, no test results yet) |
 | Supervisor feedback | Done |
-| Application (Flutter, backend, database) | Not started |
+| Application (Flutter, backend, database) | In progress: backend skeleton connected to PostgreSQL |
 
 The complete application is not implemented yet. The HTML prototype demonstrates selected interface interactions only.
 
@@ -98,12 +98,12 @@ Alternatives and reasoning: [docs/05-technology-comparison.md](docs/05-technolog
 ```
 .
 ├── README.md
+├── docker-compose.yml   local PostgreSQL database
+├── backend/     Spring Boot application
 ├── docs/        project documentation and evidence figures
 ├── diagrams/    PlantUML sources (.puml) and exports (.png, .svg)
 └── UX/          interactive HTML prototype (index.html)
 ```
-
-Source code, tests and configuration examples will be added when implementation starts.
 
 ## Diagrams
 
@@ -117,8 +117,26 @@ No installation is needed.
 2. Open `UX/index.html` in a web browser.
 3. Use the role switch to see organiser controls. The reset button restores the demonstration data.
 
-Data is stored in the browser (localStorage) and is not shared between users or devices. There is no backend yet.
+Data is stored in the browser (localStorage) and is not shared between users or devices. The prototype does not use the backend.
 
 ## Setup and Testing
 
-Setup, execution and testing instructions for the application will be added as soon as runnable code is available.
+Requirements: Java 21 and Docker Desktop.
+
+1. Start Docker Desktop.
+2. Start the database from the repository root:
+
+   ```
+   docker compose up -d
+   ```
+
+3. Start the backend (Windows):
+
+   ```
+   cd backend
+   .\mvnw.cmd spring-boot:run
+   ```
+
+The backend runs on http://localhost:8080 and PostgreSQL on port 5433. The credentials in the repository are for local development only.
+
+To run the tests, keep the database running and execute `.\mvnw.cmd test` in `backend`. To stop the database, run `docker compose down`; the data is kept.
