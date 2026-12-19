@@ -4,7 +4,7 @@
 
 The proposed platform follows a client–server architecture comprising a mobile application, a backend application, and a database. These components communicate across defined network interfaces and have separate responsibilities.
 
-Flutter and Dart are selected for mobile development. Node.js with Express and PostgreSQL remain proposed technologies pending confirmation of the implementation baseline.
+Flutter and Dart are selected for mobile development. Spring Boot (Java) is selected for the backend application. PostgreSQL remains the proposed database technology.
 
 The backend is initially designed as a modular application. Its internal modules represent logical responsibilities and are not assumed to be independently deployed microservices.
 
@@ -18,7 +18,7 @@ The database is the authoritative source of persisted purchasing information. Va
 
 ## 7.2. System Context Diagram
 
-![System Context Diagram](diagrams/01-system-context.png)
+![System Context Diagram](../diagrams/01-system-context.png)
 
 *Figure 7.1. System Context Diagram.*
 
@@ -36,7 +36,7 @@ Organiser permissions apply only within the relevant community.
 
 ## 7.3. Container Diagram
 
-![Container Diagram](diagrams/02-use-case.png)
+![Container Diagram](../diagrams/04-container.png)
 
 *Figure 7.2. Container Diagram.*
 
@@ -50,7 +50,7 @@ This separation supports independent client development, central enforcement of 
 
 ## 7.4. Use Case Diagram
 
-![Use Case Diagram](diagrams/03-component.png)
+![Use Case Diagram](../diagrams/02-use-case.png)
 
 *Figure 7.3. Use Case Diagram.*
 
@@ -67,7 +67,7 @@ Detailed acceptance criteria and restrictions are defined in [Section 6 — Requ
 
 ## 7.5. Component Diagram
 
-![Component Diagram — Draft](diagrams/04-container.png)
+![Component Diagram — Draft](../diagrams/03-component.png)
 
 *Figure 7.4. Component Diagram — Draft.*
 

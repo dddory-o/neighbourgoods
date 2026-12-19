@@ -45,11 +45,9 @@ The backend will enforce permissions, manage communities and purchases, process 
 
 Express provides a relatively minimal framework for web applications and APIs. Django offers a more integrated framework, while Spring Boot supports stand-alone Spring applications with automatic configuration.
 
-**Preliminary recommendation: Node.js with Express.**
+**Selected: Spring Boot (Java).**
 
-Express is a candidate for implementing the platform’s HTTP API with clearly separated modules for authentication, communities, purchases, and participation.
-
-This recommendation must be checked against the backend developer’s experience. If the team is substantially more experienced with Django or Spring Boot, that experience may justify a different selection.
+Spring Boot encourages a layered structure of controllers, services, and repositories with clearly separated modules for authentication, communities, purchases, and participation. Spring Data JPA supports transactional processing of concurrent participant requests, and Spring Security provides authentication and authorisation facilities. The backend is implemented with Spring Boot 4 and Java 21.
 
 Regardless of framework, purchasing rules and access control will be enforced on the server.
 
@@ -96,7 +94,7 @@ WebSocket updates and a message broker will be considered if validated requireme
 | Component | Proposed Technology | Decision Status |
 | --- | --- | --- |
 | Mobile application | Flutter and Dart | Selected direction |
-| Backend | Node.js with Express | Preliminary recommendation |
+| Backend | Spring Boot (Java 21) | Selected |
 | Database | PostgreSQL | Preliminary recommendation |
 | Client–server communication | HTTPS API with JSON | Preliminary recommendation |
 | Live updates and background messaging | To be determined from requirements | Not selected |

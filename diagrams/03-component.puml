@@ -1,5 +1,5 @@
 @startuml 03-component
-package "Backend Application (Node.js)" {
+package "Backend Application (Spring Boot)" {
   [API Gateway / Router] as Router
   [Auth Service] as Auth
   [Community Service] as Community

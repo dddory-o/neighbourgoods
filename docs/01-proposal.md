@@ -106,7 +106,7 @@ Any subsequent expansion will be assessed against available time, user needs, an
 
 ## 1.9. Technical Approach and Engineering Complexity
 
-Flutter and Dart are proposed for the mobile application. Node.js and PostgreSQL are preliminary candidates for the backend and data storage. Final selections will follow a documented comparison of suitable alternatives.
+Flutter and Dart are proposed for the mobile application. Spring Boot (Java) is selected for the backend and PostgreSQL is the preliminary candidate for data storage, based on the documented comparison of alternatives.
 
 The distributed architecture will separate the client application, backend processing, and persistent storage. The architectural design will define communication interfaces, component responsibilities, failure handling, and the authoritative location of purchasing data.
 

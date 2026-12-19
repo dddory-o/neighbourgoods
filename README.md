@@ -65,7 +65,7 @@ The complete application is not implemented yet. The HTML prototype demonstrates
 | Component | Technology | Status |
 |---|---|---|
 | Mobile application | Flutter, Dart | Selected |
-| Backend | Spring Boot — Java | Preliminary recommendation |
+| Backend | Spring Boot — Java | Selected |
 | Database | PostgreSQL | Preliminary recommendation |
 | Client–server communication | HTTPS API with JSON | Preliminary recommendation |
 

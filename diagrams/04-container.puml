@@ -5,7 +5,7 @@ Person(user, "User", "Resident or Community Organizer")
 
 System_Boundary(platform, "Group Procurement Platform") {
     Container(mobile_app, "Mobile Application", "Flutter, Dart", "Provides user interface for catalog, ordering, and status tracking.")
-    Container(backend_api, "Backend Application", "Node.js, Express/NestJS", "Handles business logic, aggregation, deadlines, and RBAC authorization.")
+    Container(backend_api, "Backend Application", "Java, Spring Boot", "Handles business logic, aggregation, deadlines, and RBAC authorization.")
     ContainerDb(database, "Database", "PostgreSQL", "Stores user profiles, communities, purchase offers, aggregate quantities, and order states.")
 }
 
