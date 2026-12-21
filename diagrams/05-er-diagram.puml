@@ -1,0 +1,167 @@
+@startuml 05-er-diagram
+!pragma layout smetana
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor White
+  BorderColor #444444
+  ArrowColor #444444
+  HeaderBackgroundColor #E8EEF7
+}
+
+title Neighbourgoods — Entity-Relationship Diagram (initial design)
+
+' PK = primary key, FK = foreign key, UK = unique, NN = not null
+
+entity "users" as users {
+  * id : BIGINT <<PK>>
+  --
+  * email : VARCHAR(255) <<UK>>
+  * password_hash : VARCHAR(255)
+  * full_name : VARCHAR(100)
+  phone : VARCHAR(20)
+  * created_at : TIMESTAMPTZ
+}
+
+entity "communities" as communities {
+  * id : BIGINT <<PK>>
+  --
+  * name : VARCHAR(100)
+  description : TEXT
+  * invite_code : VARCHAR(20) <<UK>>
+  * created_by : BIGINT <<FK users>>
+  * created_at : TIMESTAMPTZ
+}
+
+entity "community_members" as members {
+  * id : BIGINT <<PK>>
+  --
+  * community_id : BIGINT <<FK communities>>
+  * user_id : BIGINT <<FK users>>
+  * role : VARCHAR(20)
+  * joined_at : TIMESTAMPTZ
+  ..
+  UK (community_id, user_id)
+  role IN (ORGANISER, RESIDENT)
+}
+
+entity "purchases" as purchases {
+  * id : BIGINT <<PK>>
+  --
+  * community_id : BIGINT <<FK communities>>
+  * organiser_id : BIGINT <<FK users>>
+  * title : VARCHAR(150)
+  description : TEXT
+  * currency : CHAR(3)
+  * closes_at : TIMESTAMPTZ
+  * status : VARCHAR(30)
+  payment_info : TEXT
+  collection_info : TEXT
+  cancellation_reason : TEXT
+  * created_at : TIMESTAMPTZ
+  published_at : TIMESTAMPTZ
+  * version : BIGINT
+  ..
+  status IN (DRAFT, OPEN, AWAITING_CONFIRMATION,
+    CONFIRMED, READY_FOR_COLLECTION, COMPLETED,
+    UNSUCCESSFUL, CANCELLED)
+}
+
+entity "purchase_items" as items {
+  * id : BIGINT <<PK>>
+  --
+  * purchase_id : BIGINT <<FK purchases>>
+  * name : VARCHAR(150)
+  * unit : VARCHAR(30)
+  * package_size : VARCHAR(50)
+  * price : NUMERIC(12,2)
+  * min_quantity : INTEGER
+  ..
+  price >= 0, min_quantity > 0
+}
+
+entity "participations" as parts {
+  * id : BIGINT <<PK>>
+  --
+  * purchase_id : BIGINT <<FK purchases>>
+  * user_id : BIGINT <<FK users>>
+  * status : VARCHAR(30)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+  cancelled_at : TIMESTAMPTZ
+  * version : BIGINT
+  ..
+  UK (purchase_id, user_id)
+  status IN (ACTIVE, CANCELLED,
+    READY_FOR_COLLECTION, COLLECTED)
+}
+
+entity "participation_items" as pitems {
+  * id : BIGINT <<PK>>
+  --
+  * participation_id : BIGINT <<FK participations>>
+  * purchase_item_id : BIGINT <<FK purchase_items>>
+  * quantity : INTEGER
+  ..
+  UK (participation_id, purchase_item_id)
+  quantity > 0
+}
+
+entity "collection_records" as collections {
+  * id : BIGINT <<PK>>
+  --
+  * participation_id : BIGINT <<FK participations, UK>>
+  * collected_by : BIGINT <<FK users>>
+  * collected_at : TIMESTAMPTZ
+}
+
+entity "activity_records" as activity {
+  * id : BIGINT <<PK>>
+  --
+  * purchase_id : BIGINT <<FK purchases>>
+  * actor_id : BIGINT <<FK users>>
+  * action : VARCHAR(50)
+  old_status : VARCHAR(30)
+  new_status : VARCHAR(30)
+  details : TEXT
+  * created_at : TIMESTAMPTZ
+}
+
+entity "notifications" as notifications {
+  * id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK users>>
+  purchase_id : BIGINT <<FK purchases>>
+  * type : VARCHAR(50)
+  * message : TEXT
+  * is_read : BOOLEAN
+  * created_at : TIMESTAMPTZ
+}
+
+users ||--o{ communities : creates
+users ||--o{ members : "is member"
+communities ||--o{ members : has
+communities ||--o{ purchases : contains
+users ||--o{ purchases : organises
+purchases ||--|{ items : lists
+purchases ||--o{ parts : receives
+users ||--o{ parts : submits
+parts ||--|{ pitems : contains
+items ||--o{ pitems : "ordered in"
+parts ||--o| collections : "collected as"
+users ||--o{ collections : records
+purchases ||--o{ activity : logs
+users ||--o{ activity : performs
+users ||--o{ notifications : receives
+purchases |o--o{ notifications : about
+
+legend right
+  * = NOT NULL
+  Totals and aggregate quantities are calculated
+  from participation_items (not stored).
+  version = optimistic locking for concurrent changes.
+endlegend
+
+@enduml
